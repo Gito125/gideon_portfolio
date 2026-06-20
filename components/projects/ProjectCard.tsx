@@ -85,8 +85,8 @@ export function ProjectCard({
 
   const arrowClass =
     resolvedVariant === "featured"
-      ? "shrink-0 self-start font-mono text-[22px] text-(--color-green) opacity-0 -translate-x-2 transition-[opacity,transform] duration-(--duration-base) sm:self-auto group-hover:opacity-100 group-hover:translate-x-0"
-      : "shrink-0 self-start font-mono text-[18px] text-(--color-green) opacity-0 -translate-x-2 transition-[opacity,transform] duration-(--duration-base) sm:self-auto group-hover:opacity-100 group-hover:translate-x-0";
+      ? "shrink-0 self-start font-mono text-[22px] text-(--color-green) opacity-0 -translate-x-2 transition-[opacity,transform] duration-(--duration-base) sm:self-auto lg:group-hover:opacity-100 lg:group-hover:translate-x-0"
+      : "shrink-0 self-start font-mono text-[18px] text-(--color-green) opacity-0 -translate-x-2 transition-[opacity,transform] duration-(--duration-base) sm:self-auto lg:group-hover:opacity-100 lg:group-hover:translate-x-0";
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "development") return;
@@ -158,7 +158,7 @@ export function ProjectCard({
         border border-(--color-border)
         bg-(--color-surface)
         transition-colors duration-400
-        hover:bg-(--color-surface-hover)
+        lg:hover:bg-(--color-surface-hover)
       "
     >
       {/* Featured amber top-border accent */}
@@ -200,9 +200,10 @@ export function ProjectCard({
               src={imageSrc}
               alt={`${project.title} preview`}
               fill
+              quality={100}
               priority={priority}
               sizes={imageSizes}
-              className="object-contain grayscale transition-[filter] duration-400 group-hover:grayscale-0"
+              className="object-contain transition-[filter] duration-400 lg:grayscale lg:group-hover:grayscale-0"
             />
           </div>
 

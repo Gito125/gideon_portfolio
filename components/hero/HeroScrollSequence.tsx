@@ -362,6 +362,7 @@ export function HeroScrollSequence() {
                 alt="Portrait of Ogwang Gift Gideon"
                 fill
                 priority
+                quality={100}
                 sizes="(max-width: 1024px) 100vw, 32vw"
                 onLoad={() => setPortraitLoaded(true)}
                 className={

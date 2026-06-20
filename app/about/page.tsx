@@ -61,6 +61,7 @@ export default function AboutPage() {
                   src="/images/hero-portrait.jpg"
                   alt="Ogwang Gift Gideon portrait"
                   fill
+                  quality={100}
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
                 />
