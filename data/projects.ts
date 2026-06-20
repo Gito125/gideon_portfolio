@@ -58,7 +58,7 @@ export const projects = [
     description:
       "A Wikipedia-powered discovery app built for the intellectually curious. Lore surfaces the best of Wikipedia's 6.8 million articles through a personalized algorithmic feed—think social media aesthetics meets deep knowledge. Dark editorial design, motion-rich UI, and a recommendation engine that learns what you find fascinating.",
     year: 2026,
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Auth.js", "Upstash Redis", "Framer Motion", "GSAP"],
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Auth.js", "Framer Motion", "GSAP"],
     image: "/images/projects/lore.png",
     link: "https://lore-discover.vercel.app/",
     github: "https://github.com/Gito125/lore",
