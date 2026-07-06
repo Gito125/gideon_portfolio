@@ -2,7 +2,7 @@
 
 > A portfolio that makes you feel the builder before you read a word.
 
-**Live:** [iamgideon.vercel.app](https://iamgideon.vercel.app/)
+**Live:** [iamgideon.dev](https://iamgideon.dev/)
 
 ![Portfolio homepage screenshot](public/images/screenshot.png)
 
