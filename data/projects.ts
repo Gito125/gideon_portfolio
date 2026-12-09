@@ -52,6 +52,27 @@ export const projects = [
     featured: true,
   },
   {
+    id: "utter",
+    title: "UTTER",
+    category: "Desktop Application",
+    description:
+      "A lightweight, 100% local-first Linux desktop voice-to-text app built for developers. Captures audio strictly in RAM via GStreamer, transcribes progressively on CPU using Silero VAD with Parakeet 0.6B or Whisper, and hands off clean text to coding agents or any app via GNOME Auto-Paste, tmux, or Wayland clipboard.",
+    year: 2026,
+    stack: [
+      "Python",
+      "GTK4",
+      "libadwaita",
+      "GStreamer",
+      "sherpa-onnx",
+      "faster-whisper",
+      "Silero VAD",
+    ],
+    image: "/images/projects/utter.png",
+    link: "https://github.com/Gito125/UTTER",
+    github: "https://github.com/Gito125/UTTER",
+    featured: true,
+  },
+  {
     id: "lore",
     title: "Lore",
     category: "Web Application",
