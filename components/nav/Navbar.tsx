@@ -43,6 +43,14 @@ export function Navbar({ ready }: NavbarProps) {
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    if (mobileOpen) {
+      setMobileOpen(false);
+    }
+  }
 
   // ── Scroll detection ──────────────────────────────────────────────────────
   useEffect(() => {
@@ -64,11 +72,6 @@ export function Navbar({ ready }: NavbarProps) {
   const handleOverlayClick = useCallback(() => {
     setMobileOpen(false);
   }, []);
-
-  // ── Close on route change ─────────────────────────────────────────────────
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
 
   // ── Nav entrance after preloader ──────────────────────────────────────────
   useGSAP(

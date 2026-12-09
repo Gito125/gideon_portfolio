@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { CursorVariant } from "@/lib/animation/types";
 import { getGsap, useGSAP } from "@/lib/gsap";
@@ -10,18 +10,15 @@ interface CustomCursorProps {
 }
 
 function useMediaQuery(query: string): boolean | null {
-  const [matches, setMatches] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    const mq = window.matchMedia(query);
-    setMatches(mq.matches);
-
-    const listener = (ev: MediaQueryListEvent) => setMatches(ev.matches);
-    mq.addEventListener("change", listener);
-    return () => mq.removeEventListener("change", listener);
-  }, [query]);
-
-  return matches;
+  return useSyncExternalStore(
+    (onStoreChange) => {
+      const mq = window.matchMedia(query);
+      mq.addEventListener("change", onStoreChange);
+      return () => mq.removeEventListener("change", onStoreChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => null,
+  );
 }
 
 interface CursorVisualState {

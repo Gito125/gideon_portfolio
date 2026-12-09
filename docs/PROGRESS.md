@@ -48,9 +48,9 @@
 | ✅ | `components/background/BackgroundCanvas.tsx` | — | Complete. Global background mount controlled by config. |
 | ✅ | `components/background/GridLines.tsx` | NFR-09 | Complete. Scroll-drifting SVG hairline grid with reduced-motion handling. |
 | ✅ | `components/background/GhostText.tsx` | NFR-09 | Complete. Per-page oversized ghost words with scroll motion and reduced-motion fallback. |
-| ⚠️ | `components/preloader/Preloader.tsx` | FR-PL-01 → FR-PL-15 | Functional sequence complete; lint cleanup pending for `react-hooks/set-state-in-effect`. |
-| ⚠️ | `components/cursor/CustomCursor.tsx` | FR-CUR-01 → FR-CUR-07 | Functional cursor states complete; lint cleanup pending for `react-hooks/set-state-in-effect`. |
-| ⚠️ | `components/nav/Navbar.tsx` | FR-NAV-01 → FR-NAV-06 | Functional sticky nav, CV, blur, active links, mobile menu; lint cleanup pending and mobile menu is bottom-sheet style rather than strict full-screen panel. |
+| ✅ | `components/preloader/Preloader.tsx` | FR-PL-01 → FR-PL-15 | Functional sequence complete; lint clean (`useSyncExternalStore`). |
+| ✅ | `components/cursor/CustomCursor.tsx` | FR-CUR-01 → FR-CUR-07 | Functional cursor states complete; lint clean (`useSyncExternalStore`). |
+| ⚠️ | `components/nav/Navbar.tsx` | FR-NAV-01 → FR-NAV-06 | Functional sticky nav, CV, blur, active links, mobile menu; lint clean; mobile menu is bottom-sheet style rather than strict full-screen panel. |
 | ✅ | `components/shared/PageTransition.tsx` | FR-TRANS-01 → FR-TRANS-04 | Complete. Framer Motion transitions working. |
 | ✅ | `components/shared/SectionReveal.tsx` | — | Complete. Reusable scroll reveal wrapper. |
 | ✅ | `components/shared/AppShell.tsx` | — | Complete. Preloader, Navbar, Cursor, PageTransition wired. Lenis initialized. |
@@ -118,9 +118,9 @@
 | ⬜ | Lighthouse Accessibility | ≥ 90 | — |
 | ⬜ | First Contentful Paint | < 1.5s | — |
 | ⬜ | Cumulative Layout Shift | = 0 | — |
-| ✅ | `pnpm type-check` | 0 errors | PASS (2026-06-06) |
-| ❌ | `pnpm lint` | 0 errors | FAIL (2026-05-04): `react-hooks/set-state-in-effect` in Preloader, CustomCursor, Navbar. |
-| ✅ | `pnpm build` | Clean build | PASS (2026-06-06). Required network access for `next/font/google` fetch. |
+| ✅ | `pnpm type-check` | 0 errors | PASS (2026-12-09) |
+| ✅ | `pnpm lint` | 0 errors | PASS (2026-12-09) |
+| ✅ | `pnpm build` | Clean build | PASS (2026-12-09). Required network access for `next/font/google` fetch. |
 | ⬜ | Mobile usability (Lighthouse) | ≥ 90 | — |
 
 ---
@@ -129,7 +129,7 @@
 
 | Status | Issue | Discovered | Resolution |
 |--------|-------|-----------|-----------|
-| ❌ | `pnpm lint` fails on `react-hooks/set-state-in-effect`. | 2026-05-04 | Refactor synchronous setState in `Preloader.tsx`, `CustomCursor.tsx`, and `Navbar.tsx`. |
+| ✅ | `pnpm lint` fails on `react-hooks/set-state-in-effect`. | 2026-05-04 | Replaced synchronous effect `setState` calls with `useSyncExternalStore` in `Preloader.tsx` and `CustomCursor.tsx`, and render-time `prevPathname` state reset in `Navbar.tsx`. |
 | ⚠️ | Hero sequence does not yet include Acadex mockup/green trace segment and exact FR-HERO-04 stat copy. | 2026-05-04 | Align `HeroScrollSequence.tsx` with FR-HERO-04 and the 45-70% SRS segment. |
 | ✅ | Contact form lacked backend submission and success/error states. | 2026-05-04 | Implemented provider-based `/api/contact` email delivery and UI states for FR-CON-02/FR-CON-04. |
 | ⚠️ | Pages return `<main>` while `AppShell` also wraps route content in `<main id="main-content">`. | 2026-05-04 | Keep one main landmark per page. |
@@ -166,6 +166,7 @@
 
 | Date | What Changed |
 |------|--------------|
+| 2026-12-09 | Fixed `react-hooks/set-state-in-effect` ESLint errors in `CustomCursor.tsx`, `Preloader.tsx`, and `Navbar.tsx`; verified `pnpm lint`, `pnpm type-check`, and `npm run build` pass. |
 | 2026-06-06 | Aligned contact sender/receiver email templates with portfolio visual system: sharp bordered panels, off-white paper background, amber identity accents, green confirmation/status details, and cleaner metadata/message layout. |
 | 2026-06-06 | Implemented contact mailer provider switch for Resend/MailerSend/Brevo/none, added recipient env support, enforced hourly rate limit, and verified type-check/build. |
 | 2026-05-04 | Studied `app`, `components`, `config`, `data`, `docs`, and `lib`; updated tracker with background system, SEO metadata, current SRS gaps, and fresh quality gate results. |

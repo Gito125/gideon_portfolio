@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { GhostText } from "@/components/background/GhostText";
 import { drawLineFallback } from "@/lib/animation/gsap-fallbacks";
@@ -14,6 +14,18 @@ interface PreloaderProps {
 }
 
 const SESSION_KEY = "gideon:preloaderSeen";
+
+function useMediaQuery(query: string): boolean {
+  return useSyncExternalStore(
+    (onStoreChange) => {
+      const mq = window.matchMedia(query);
+      mq.addEventListener("change", onStoreChange);
+      return () => mq.removeEventListener("change", onStoreChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}
 
 export function Preloader({ phase, onPhaseChange, onComplete }: PreloaderProps) {
   const rootRef         = useRef<HTMLDivElement>(null);
@@ -29,9 +41,8 @@ export function Preloader({ phase, onPhaseChange, onComplete }: PreloaderProps) 
   const completedRef    = useRef(false);
 
   const [counterValue,  setCounterValue]  = useState("00");
-  const [isMobile,      setIsMobile]      = useState(false);
-  const [reduceMotion,  setReduceMotion]  = useState(false);
-  const [mounted,       setMounted]       = useState(false);
+  const isMobile     = useMediaQuery("(max-width: 767px)");
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [shouldRender,  setShouldRender]  = useState(true);
   const [startSequence, setStartSequence] = useState(false);
 
@@ -45,18 +56,6 @@ export function Preloader({ phase, onPhaseChange, onComplete }: PreloaderProps) 
   }, [onComplete, onPhaseChange]);
 
   useEffect(() => {
-    setMounted(true);
-
-    const mobileQuery       = window.matchMedia("(max-width: 767px)");
-    const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const syncMedia = () => {
-      setIsMobile(mobileQuery.matches);
-      setReduceMotion(reduceMotionQuery.matches);
-    };
-
-    syncMedia();
-
     const seen = sessionStorage.getItem(SESSION_KEY) === "1";
     let hideTimer:  number | null = null;
     let startTimer: number | null = null;
@@ -70,14 +69,9 @@ export function Preloader({ phase, onPhaseChange, onComplete }: PreloaderProps) 
       startTimer = window.setTimeout(() => setStartSequence(true), 0);
     }
 
-    mobileQuery.addEventListener("change", syncMedia);
-    reduceMotionQuery.addEventListener("change", syncMedia);
-
     return () => {
       if (hideTimer)  window.clearTimeout(hideTimer);
       if (startTimer) window.clearTimeout(startTimer);
-      mobileQuery.removeEventListener("change", syncMedia);
-      reduceMotionQuery.removeEventListener("change", syncMedia);
     };
   }, [onComplete, onPhaseChange]);
 
@@ -200,9 +194,9 @@ export function Preloader({ phase, onPhaseChange, onComplete }: PreloaderProps) 
 
   if (!shouldRender) return null;
 
-  const topClip    = mounted && isMobile ? "polygon(0 0, 100% 0, 100% 50%, 0 50%)"       : "polygon(0 0, 100% 0, 100% 100%, 0 30%)";
-  const bottomClip = mounted && isMobile ? "polygon(0 50%, 100% 50%, 100% 100%, 0 100%)" : "polygon(0 30%, 100% 100%, 0 100%)";
-  const crackD     = mounted && isMobile ? "M0 50 L100 50"                                : "M0 100 L100 0";
+  const topClip    = isMobile ? "polygon(0 0, 100% 0, 100% 50%, 0 50%)"       : "polygon(0 0, 100% 0, 100% 100%, 0 30%)";
+  const bottomClip = isMobile ? "polygon(0 50%, 100% 50%, 100% 100%, 0 100%)" : "polygon(0 30%, 100% 100%, 0 100%)";
+  const crackD     = isMobile ? "M0 50 L100 50"                                : "M0 100 L100 0";
 
   const displayCounterValue = reduceMotion && startSequence ? "100" : counterValue;
 
